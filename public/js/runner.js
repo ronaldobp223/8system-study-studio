@@ -12,8 +12,8 @@ window.StudioRunner = (() => {
     },
     ai: { configured: false, provider: null, model: null },
     slidesAvailable: true,
-    sourceExplorerAvailable: false,
-    staticHost: false,
+    sourceExplorerAvailable: Boolean(window.SOURCE_SNAPSHOT?.files?.length),
+    staticHost: location.protocol === "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1",
     sprintBank: { loaded: false, problems: 0, tests: 0 }
   };
 
