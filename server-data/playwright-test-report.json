@@ -1,0 +1,69 @@
+{
+  "testedAt": "2026-12-12T01:13:30",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "1. Defense Dashboard (countdown, 4 members, 7-day rebalancer)",
+      "passed": true,
+      "ms": 790,
+      "detail": "dashboard + 7-day rebalancer OK"
+    },
+    {
+      "name": "2. Problem Library (100 problems, per-member filter, Coverage Matrix)",
+      "passed": true,
+      "ms": 783,
+      "detail": "100/31/23/23/23 + Coverage Matrix OK"
+    },
+    {
+      "name": "3. Coding Workspace (Monaco, Draft, Run, Submit, Defense Mode Lock)",
+      "passed": true,
+      "ms": 8640,
+      "detail": "editor=monaco, WA -> Sample Passed -> Draft Persist -> Accepted (6/6) -> Defense Lock OK"
+    },
+    {
+      "name": "4. Per-User Profile Isolation (Tân vs Tú)",
+      "passed": true,
+      "ms": 977,
+      "detail": "Tân vs Tú strictly isolated"
+    },
+    {
+      "name": "5. Source Code Explorer (reads real 8SYSTEM Java repo)",
+      "passed": true,
+      "ms": 440,
+      "detail": "Real AuctionManager.java loaded read-only"
+    },
+    {
+      "name": "6. 8SYSTEM Algorithm Visualizer (Flowchart + State + Controls)",
+      "passed": true,
+      "ms": 428,
+      "detail": "Flowchart + Pseudocode + State stepping OK"
+    },
+    {
+      "name": "7. Defense Exam Hub (8 exams) & Weakness / 100 Oral Defense Drill",
+      "passed": true,
+      "ms": 493,
+      "detail": "8 exams + 100 oral questions + consecutive drill OK"
+    },
+    {
+      "name": "8. Dark/Light Mode & All Existing Studio Screens Preserved",
+      "passed": true,
+      "ms": 3016,
+      "detail": "Dark/Light + all 7 legacy routes verified"
+    },
+    {
+      "name": "9. Mobile 390px Responsive (0px horizontal overflow)",
+      "passed": true,
+      "ms": 1588,
+      "detail": "0px overflow at 390px across Sprint views"
+    },
+    {
+      "name": "10. Zero Runtime JS / Console Errors",
+      "passed": true,
+      "ms": 0,
+      "detail": "0 uncaught page errors, 0 app console errors"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

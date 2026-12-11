@@ -1,0 +1,16 @@
+# Environment secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Per-user local runtime progress & submission logs
+/data/
+
+# Dependencies, OS & temp files
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+__pycache__/
+screenshots/

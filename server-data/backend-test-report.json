@@ -1,0 +1,92 @@
+{
+  "testedAt": "2026-12-11T18:34:40.394Z",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "1. /api/health reports Java runtime, 100 problems, 654 tests & Source Explorer",
+      "passed": true,
+      "ms": 0
+    },
+    {
+      "name": "2. Oral defense bank has exact 100 questions (20/member with 5/5/4/3/3 + 20 shared)",
+      "passed": true,
+      "ms": 4
+    },
+    {
+      "name": "3. Public sprint-public.js leaks ZERO hidden tests, javaCheck, referenceCode or wrongCode",
+      "passed": true,
+      "ms": 6
+    },
+    {
+      "name": "4. Java Method Harness — Correct solution gets Accepted + Hidden tests masked",
+      "passed": true,
+      "ms": 1128
+    },
+    {
+      "name": "5. Java Method Harness — Wrong solution gets Wrong Answer + Hidden details still masked",
+      "passed": true,
+      "ms": 1170
+    },
+    {
+      "name": "6. Compilation Error detected cleanly with javac diagnostics",
+      "passed": true,
+      "ms": 527
+    },
+    {
+      "name": "7. Runtime Error (NullPointerException) detected cleanly",
+      "passed": true,
+      "ms": 1166
+    },
+    {
+      "name": "8. Time Limit Exceeded (infinite loop killed cleanly via Windows taskkill /T /F)",
+      "passed": true,
+      "ms": 6358
+    },
+    {
+      "name": "9. Output Limit Exceeded (> 64 KB stdout flood detected cleanly)",
+      "passed": true,
+      "ms": 1140
+    },
+    {
+      "name": "10. Java Full Program (stdin/stdout) — Custom Input Run + Full Submit",
+      "passed": true,
+      "ms": 2573
+    },
+    {
+      "name": "11. Run Code returns 'Sample Passed' (NEVER 'Accepted') and does NOT create submission",
+      "passed": true,
+      "ms": 1131
+    },
+    {
+      "name": "12. Solution API blocked (403) in Mastery & Defense Mode, allowed in Guided Mode",
+      "passed": true,
+      "ms": 3
+    },
+    {
+      "name": "13. AI Mentor blocked (403) in Defense Mode; Static Fallback works without API key",
+      "passed": true,
+      "ms": 4
+    },
+    {
+      "name": "14. 6 Simultaneous Concurrent Submissions complete cleanly under Semaphore(4)",
+      "passed": true,
+      "ms": 2538
+    },
+    {
+      "name": "15. Per-User Submission History & Profile Isolation (tan vs tu never overlap)",
+      "passed": true,
+      "ms": 5
+    },
+    {
+      "name": "16. Read-only 8SYSTEM Source Explorer reads real Java files & blocks traversal",
+      "passed": true,
+      "ms": 28
+    },
+    {
+      "name": "17. Backend Offline behavior rejects connection honestly (no fake Accepted)",
+      "passed": true,
+      "ms": 1
+    }
+  ]
+}

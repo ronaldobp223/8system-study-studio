@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8SYSTEM Study Studio · Developer Learning Workspace &amp; BTL Nhóm 8</title>
+  <link rel="icon" id="favIcon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366F1'/><text x='16' y='22' text-anchor='middle' font-size='18' font-weight='800' fill='white' font-family='sans-serif'>8</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img class="brand-logo" id="brandLogo" alt="8SYSTEM" />
+        <div class="brand-text">
+          <strong>8SYSTEM Studio</strong>
+          <span>Dev Workspace · Nhóm 8</span>
+        </div>
+      </div>
+      <div class="sidebar-scroll" id="sidebarNav"></div>
+      <div class="sidebar-xp" id="sidebarXp"></div>
+    </aside>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Mở menu"><i data-lucide="menu"></i></button>
+        <button class="icon-btn" id="collapseBtn" title="Thu gọn thanh bên"><i data-lucide="panel-left"></i></button>
+        <span class="topbar-crumb" id="topbarTitle">Dashboard</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-right">
+        <button class="cmd-trigger" id="cmdBtn" title="Tìm nhanh (Ctrl+K)">
+          <i data-lucide="search" style="width:14px;height:14px;"></i>
+          <span>Tìm nhanh…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="btn sm" id="openSlidesBtn" title="Mở bộ Slide thuyết trình Nhóm 8">
+          <i data-lucide="presentation"></i><span>Slide Nhóm 8</span>
+        </button>
+        <span class="status-pill" id="runtimePill" title="Trạng thái máy chủ thực thi code">
+          <span class="status-dot" id="runtimeDot"></span>
+          <span class="status-txt" id="runtimeTxt">Đang kiểm tra…</span>
+        </span>
+        <select class="user-select" id="userSelect" title="Chuyển hồ sơ người học"></select>
+        <button class="icon-btn" id="mentorToggleBtn" title="AI Mentor"><i data-lucide="sparkles"></i></button>
+        <button class="icon-btn" id="themeBtn" title="Đổi giao diện Sáng / Tối"><i data-lucide="sun"></i></button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace"></main>
+  </div>
+
+  <!-- AI Mentor Slide-Out Drawer -->
+  <aside class="drawer" id="mentorDrawer">
+    <div class="pane-bar" style="justify-content:space-between;">
+      <span class="pane-bar-title"><i data-lucide="sparkles" style="color:var(--primary-hover);"></i> AI Mentor</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="badge" id="mentorStatusBadge">Kiểm tra…</span>
+        <button class="icon-btn" id="mentorCloseBtn" style="width:28px;height:28px;"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn sm" data-mentor-mode="explain">Giải thích code</button>
+      <button class="btn sm" data-mentor-mode="hint">Gợi ý từng bước</button>
+      <button class="btn sm" data-mentor-mode="review">Soát lỗi &amp; Big-O</button>
+      <button class="btn sm" data-mentor-mode="defense">Luyện hỏi bảo vệ</button>
+    </div>
+    <div class="mentor-msgs" id="mentorMsgs"></div>
+    <form id="mentorForm" style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+      <input class="input" id="mentorInput" placeholder="Hỏi về code đang mở hoặc kiến thức..." autocomplete="off" />
+      <button class="btn primary" type="submit"><i data-lucide="send"></i></button>
+    </form>
+  </aside>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmdBackdrop">
+    <div class="cmd-modal">
+      <input class="cmd-input" id="cmdInput" placeholder="Đi tới màn hình, bài học, thử thách, thành viên BTL, hoặc slide..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" alt="" /></div>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Data & Application Modules -->
+  <script src="data/assets-data.js"></script>
+  <script src="data/btl-data.js"></script>
+  <script src="data/curriculum-data.js"></script>
+  <script src="data/sprint-public.js"></script>
+  <script src="data/sprint-oral.js"></script>
+  <script src="data/source-snapshot.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/sprint-views.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
