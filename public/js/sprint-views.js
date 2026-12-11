@@ -371,6 +371,7 @@ window.SprintViews = (() => {
           <a class="btn" href="#challenges/exam"><i data-lucide="timer"></i> Thi thử Defense Mode</a>
           <a class="btn" href="#challenges/weakness"><i data-lucide="mic"></i> 100 câu vấn đáp</a>
           <a class="btn" href="${StudioRunner.roadmapPdfUrl()}" target="_blank" rel="noopener"><i data-lucide="file-text"></i> PDF lộ trình 4 người</a>
+          <a class="btn" href="${StudioRunner.tuanTestPdfUrl()}" target="_blank" rel="noopener"><i data-lucide="file-text"></i> PDF ôn Test (Tuấn)</a>
         </div>
       </div>
 

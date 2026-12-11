@@ -4,6 +4,7 @@ Nền tảng ôn luyện bảo vệ Bài tập lớn **Hệ thống Đấu giá 
 
 - **Web công khai (GitHub Pages):** https://ronaldobp223.github.io/8system-study-studio/
 - **Lộ trình 7 ngày bản PDF (11 trang A4 cho 4 người):** https://ronaldobp223.github.io/8system-study-studio/docs/Lo-Trinh-On-Bao-Ve-7-Ngay-Nhom-8.pdf
+- **Tài liệu học phần Test (Tuấn — PDF):** https://ronaldobp223.github.io/8system-study-studio/docs/Tai-Lieu-Hoc-Phan-Test-Cho-Tuan.pdf
 - **Bộ 17 Slide thuyết trình:** https://ronaldobp223.github.io/8system-study-studio/slides/slide-thuyet-trinh-nhom-8.html
 
 ---

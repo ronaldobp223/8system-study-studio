@@ -375,6 +375,10 @@ window.StudioRunner = (() => {
     return `docs/Lo-Trinh-On-Bao-Ve-7-Ngay-Nhom-8.pdf`;
   }
 
+  function tuanTestPdfUrl() {
+    return `docs/Tai-Lieu-Hoc-Phan-Test-Cho-Tuan.pdf`;
+  }
+
   return {
     state,
     get apiBase() { return state.apiBase; },
@@ -391,6 +395,7 @@ window.StudioRunner = (() => {
     askMentor,
     slideUrl,
     slidePdfUrl,
-    roadmapPdfUrl
+    roadmapPdfUrl,
+    tuanTestPdfUrl
   };
 })();
