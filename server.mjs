@@ -619,6 +619,7 @@ function sendJson(res, status, obj) {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Private-Network": "true",
     "Cache-Control": "no-store"
   });
   res.end(body);
@@ -648,7 +649,8 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Private-Network": "true"
     });
     return res.end();
   }
@@ -829,7 +831,11 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Static assets in public/ ONLY (server-data/ is completely outside PUBLIC_DIR!)
+    // On local server mode, block cloud harness file so hidden tests remain strictly server-side
     const rel = url.pathname === "/" ? "index.html" : url.pathname;
+    if (rel === "/data/sprint-cloud-judge.json" || rel === "data/sprint-cloud-judge.json") {
+      res.writeHead(404); return res.end("Not found");
+    }
     const full = safeJoin(PUBLIC_DIR, rel);
     if (!full || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404); return res.end("Not found");

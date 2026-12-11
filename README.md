@@ -21,19 +21,20 @@ Nền tảng ôn luyện bảo vệ Bài tập lớn **Hệ thống Đấu giá 
 
 ## Hai cách sử dụng
 
-### 1. Ôn tập nhanh trực tuyến trên Web (không cần cài đặt)
+### 1. Ôn tập & Chấm Java trực tuyến ngay trên Web (không cần cài đặt)
 Mở trực tiếp https://ronaldobp223.github.io/8system-study-studio/ và chọn đúng hồ sơ của bạn ở góc trên bên phải (**Tuấn · P1**, **Long · P2**, **Tân · P3+**, **Tú · P4**).
 
 Trên bản Web công khai, bạn sử dụng được ngay:
+- **Chấm Java thật trực tuyến (Cloud OpenJDK 22 · Wandbox Sandbox):** Bấm **Run Code** và **Submit** ngay trên trình duyệt để biên dịch & chấm thật toàn bộ **654 test cases** (cả Java Method Harness và Full Program `stdin`/`stdout`, thời gian ~5–12 giây/lần), kèm Monaco IDE cho Java, Python 3, C++, JavaScript.
 - **Defense Dashboard & Lịch học 7 ngày** (tự phân bổ lại bài S/A nếu lỡ ngày, tải PDF lộ trình 4 người).
-- **100 bài tập 8SYSTEM** (đề bài, kiến thức, ví dụ, gợi ý 3 cấp, hướng dẫn **Guided Mode**, soạn code trên **Monaco Editor**, lưu bản nháp riêng trong trình duyệt).
+- **100 bài tập 8SYSTEM** (đề bài, kiến thức, ví dụ, gợi ý 3 cấp, hướng dẫn **Guided Mode**, lưu nháp & lịch sử nộp bài riêng trong trình duyệt).
 - **100 câu vấn đáp** (chế độ giả lập giảng viên hỏi liên tiếp 60 giây, đáp án mẫu 30s & 60s, tổng hợp điểm yếu).
 - **Source Code Explorer** (đọc trực tiếp 60 tệp mã nguồn gốc 8SYSTEM có tô màu cú pháp & liên kết sang bài tập).
 - **Algorithm Visualizer** (5 mô phỏng luồng P1–P4 + mô phỏng `resolve()`).
 - **Bộ 17 Slide thuyết trình**, **Trắc nghiệm 4 đáp án cân độ dài**, **Sổ tay kiến thức** và **Thống kê XP / Streak**.
 
-### 2. Chấm Java thật (654 test cases) trên máy cá nhân
-Vì lý do bảo mật, hệ thống **không** mở công khai API biên dịch/chạy code `javac`/`java` ra Internet. Để biên dịch và chấm đầy đủ **654 test cases (309 công khai + 345 ẩn)** bằng Java thật:
+### 2. Chấm Java siêu tốc (~1 giây) trên máy cá nhân & tách tuyệt đối test ẩn
+Nếu muốn chấm bài siêu tốc (~1 giây, không phụ thuộc mạng ngoài), tách tuyệt đối test ẩn ở phía máy chủ cục bộ và bật AI Mentor bằng API key riêng:
 
 1. Yêu cầu trên máy có **Node.js (≥ 18)** và **JDK (`javac`/`java`)**.
 2. Tải kho mã nguồn này về máy:

@@ -14,8 +14,16 @@ window.StudioRunner = (() => {
     slidesAvailable: true,
     sourceExplorerAvailable: Boolean(window.SOURCE_SNAPSHOT?.files?.length),
     staticHost: location.protocol === "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1",
+    cloudJudge: false,
     sprintBank: { loaded: false, problems: 0, tests: 0 }
   };
+
+  if (state.staticHost && window.CloudJavaJudge) {
+    state.cloudJudge = true;
+    state.runtimes.java = { available: true, version: "Cloud OpenJDK 22 (Wandbox)" };
+    state.runtimes.python = { available: true, version: "Cloud Python 3.13 (Wandbox)" };
+    state.runtimes.cpp = { available: true, version: "Cloud GCC 13.2 (Wandbox)" };
+  }
 
   async function probe() {
     const isRemoteHttps = location.protocol === "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
@@ -25,6 +33,12 @@ window.StudioRunner = (() => {
       state.apiBase = null;
       state.slidesAvailable = true;
       state.sourceExplorerAvailable = Boolean(window.SOURCE_SNAPSHOT?.files?.length);
+      state.cloudJudge = Boolean(window.CloudJavaJudge);
+      if (state.cloudJudge) {
+        state.runtimes.java = { available: true, version: "Cloud OpenJDK 22 (Wandbox)" };
+        state.runtimes.python = { available: true, version: "Cloud Python 3.13 (Wandbox)" };
+        state.runtimes.cpp = { available: true, version: "Cloud GCC 13.2 (Wandbox)" };
+      }
       return state;
     }
 
@@ -118,6 +132,9 @@ window.StudioRunner = (() => {
       return await resp.json();
     }
     if (language === "javascript") return await runJsInWorker(code, stdin);
+    if (state.cloudJudge && window.CloudJavaJudge && ["java", "python", "cpp"].includes(String(language).toLowerCase())) {
+      return await window.CloudJavaJudge.runCodeCloud(language, code, stdin);
+    }
     return {
       ok: false, exitCode: -1, stdout: "", durationMs: 0,
       stderr: `Ngôn ngữ ${language.toUpperCase()} cần Local Sandbox Server.\nChạy start-studio.bat (node server.mjs) rồi tải lại trang.`
@@ -151,6 +168,24 @@ window.StudioRunner = (() => {
       const passedCount = results.filter(x => x.passed).length;
       return { ok: passedCount === results.length, passedCount, total: results.length, results };
     }
+    if (state.cloudJudge && window.CloudJavaJudge && ["java", "python", "cpp"].includes(String(language).toLowerCase())) {
+      const norm = s => String(s || "").trim().replace(/\r\n/g, "\n");
+      const results = [];
+      for (let i = 0; i < tests.length; i++) {
+        const tc = tests[i];
+        const r = await window.CloudJavaJudge.runCodeCloud(language, code, tc.input || "");
+        const actual = norm(r.stdout), expected = norm(tc.expected);
+        results.push({
+          index: i + 1, hidden: Boolean(tc.hidden), passed: r.ok && actual === expected,
+          input: tc.hidden ? "(Test ẩn)" : (tc.input || ""),
+          expected: tc.hidden ? "(Ẩn)" : expected,
+          actual: tc.hidden ? (r.ok && actual === expected ? "Khớp" : "Không khớp test ẩn") : (r.ok ? actual : r.stderr),
+          durationMs: r.durationMs
+        });
+      }
+      const passedCount = results.filter(x => x.passed).length;
+      return { ok: passedCount === results.length, passedCount, total: results.length, results };
+    }
     return {
       ok: false,
       error: `Chấm test case ${language.toUpperCase()} cần khởi động Local Sandbox Server (start-studio.bat).`
@@ -161,6 +196,10 @@ window.StudioRunner = (() => {
   async function sprintRun(problemId, code, customInput = null) {
     if (!state.online || !state.apiBase) {
       await probe();
+    }
+    if ((!state.online || !state.apiBase) && state.cloudJudge && window.CloudJavaJudge) {
+      const res = await window.CloudJavaJudge.evaluateSprintProblemCloud(problemId, code, { mode: "run", customInput });
+      return { ...res, problemId, isRunOnly: true };
     }
     if (!state.online || !state.apiBase) {
       return {
@@ -187,6 +226,10 @@ window.StudioRunner = (() => {
     if (!state.online || !state.apiBase) {
       await probe();
     }
+    if ((!state.online || !state.apiBase) && state.cloudJudge && window.CloudJavaJudge) {
+      const res = await window.CloudJavaJudge.evaluateSprintProblemCloud(problemId, code, { mode: "submit" });
+      return { ...res, problemId };
+    }
     if (!state.online || !state.apiBase) {
       return {
         ok: false,
@@ -209,6 +252,9 @@ window.StudioRunner = (() => {
   }
 
   async function sprintGetSolution(problemId, mode = "guided") {
+    if ((!state.online || !state.apiBase) && state.cloudJudge && window.CloudJavaJudge) {
+      return await window.CloudJavaJudge.getGuidedSolutionCloud(problemId, mode);
+    }
     if (!state.online || !state.apiBase) {
       return { ok: false, error: "Cần bật Local Server (start-studio.bat) để tải lời giải tham khảo từ máy chủ." };
     }

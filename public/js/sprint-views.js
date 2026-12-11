@@ -374,9 +374,9 @@ window.SprintViews = (() => {
         </div>
       </div>
 
-      ${!StudioRunner.state.online ? `<div class="callout ${StudioRunner.state.staticHost ? "info" : "warn"}" style="margin-bottom:16px;">
-        ${StudioRunner.state.staticHost
-          ? `<strong>Bản Web Công Khai (GitHub Pages):</strong> Hoạt động đầy đủ 100 đề bài + Guided Mode, 100 câu vấn đáp 60s, Source Code Explorer (60 tệp gốc 8SYSTEM), Algorithm Visualizer, 17 Slide, Trắc nghiệm, PDF lộ trình và lưu nháp/tiến độ riêng trên trình duyệt của bạn. Để biên dịch &amp; chấm <strong>654 test Java thật</strong> (vì lý do bảo mật không mở API chạy code công khai ra Internet), hãy <code>git clone</code> repo về máy và chạy <code>start-studio.bat</code>.`
+      ${!StudioRunner.state.online ? `<div class="callout ${StudioRunner.state.cloudJudge ? "info" : "warn"}" style="margin-bottom:16px;">
+        ${StudioRunner.state.cloudJudge
+          ? `<strong>Cloud Judge OpenJDK 22 đang bật:</strong> Bạn có thể bấm <strong>Run Code</strong> và <strong>Submit</strong> chấm thật toàn bộ <strong>654 test cases Java</strong> (qua sandbox chính thức Wandbox OpenJDK 22, ~5–12 giây/lần) ngay trên trình duyệt mà không cần cài đặt gì! <em>(Lưu ý: tiến độ lưu riêng theo từng trình duyệt; nếu muốn chấm siêu tốc ~1 giây và tách tuyệt đối test ẩn phía máy chủ cục bộ, chạy <code>start-studio.bat</code> trên máy cá nhân.)</em>`
           : `<strong>Chế độ Offline:</strong> Chưa kết nối Local Sandbox Server (<code>start-studio.bat</code> / <code>node server.mjs</code>). Bạn vẫn xem được toàn bộ 100 đề bài, hướng dẫn, mô phỏng, Source Explorer, 100 câu vấn đáp và lưu bản nháp; để biên dịch &amp; chấm test Java thật, hãy khởi chạy <code>start-studio.bat</code>.`}
       </div>` : ""}
 

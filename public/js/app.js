@@ -224,6 +224,10 @@ window.StudioApp = (() => {
       dot.classList.add("live");
       txt.textContent = `Sandbox: ${cnt} runtimes`;
       $("#runtimePill").title = Object.entries(r.runtimes).filter(([, v]) => v.available).map(([k, v]) => `${k}: ${v.version}`).join(" · ");
+    } else if (r.cloudJudge) {
+      dot.classList.add("live");
+      txt.textContent = "Cloud Judge (JDK 22)";
+      $("#runtimePill").title = "Chấm Java/Python/C++ thật qua Cloud OpenJDK 22 Sandbox (Wandbox) + JS Web Worker — chạy ngay trên trình duyệt không cần cài đặt!";
     } else if (r.staticHost) {
       dot.classList.add("live");
       txt.textContent = "Web Ôn Tập (Tĩnh)";
