@@ -35,6 +35,24 @@ window.CloudJavaJudge = (() => {
     return m ? m[1] : fallback;
   }
 
+  function stripPublicClass(code, cls) {
+    return String(code || "").replace(new RegExp(`\\bpublic\\s+(?=(?:final\\s+|abstract\\s+)?(?:class|record|interface|enum)\\s+${cls}\\b)`), "");
+  }
+
+  // Wandbox OpenJDK runner auto-picks the first class containing `main(String[])`.
+  // Strip `public` from user's top-level class and rename any `main(` inside user file to `__userMain8Sys(`
+  // so `prog.main(String[])` is ALWAYS the sole JVM entrypoint!
+  function prepareWandboxUserFile(code, cls, isProgram = false) {
+    let cleaned = stripPublicClass(code, cls);
+    if (isProgram) {
+      cleaned = cleaned.replace(/\bstatic\s+void\s+main\s*\(/g, "static void __userMain8Sys(");
+    } else {
+      // Neutralize stray debug main() methods in java-method submissions
+      cleaned = cleaned.replace(/\bpublic\s+static\s+void\s+main\s*\(/g, "static void __ignoredMain8Sys(");
+    }
+    return { cls, file: `${cls}.java`, code: cleaned };
+  }
+
   function randomToken() {
     const arr = new Uint8Array(6);
     if (window.crypto?.getRandomValues) window.crypto.getRandomValues(arr);
@@ -106,7 +124,7 @@ import java.security.*;
 import javax.crypto.*;
 import javax.crypto.spec.*;
 
-class prog {
+public class prog {
     private static final String TOK = "${token}";
     private static final PrintStream ORIG_OUT = System.out;
     private static final int MAX_USER_OUT = 48 * 1024;
@@ -264,7 +282,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 
-class prog {
+public class prog {
     private static final String TOK = "${token}";
     private static final PrintStream ORIG_OUT = System.out;
     private static final InputStream ORIG_IN = System.in;
@@ -302,7 +320,7 @@ class prog {
             String err = "";
             boolean tle = false;
             Future<?> fut = exec.submit(() -> {
-                try { ${mainCls}.main(new String[0]); }
+                try { ${mainCls}.__userMain8Sys(new String[0]); }
                 catch (Throwable ex) { throw new RuntimeException(ex); }
             });
             try {
@@ -363,16 +381,19 @@ class prog {
     }
 
     const isRun = mode === "run";
-    const mainCls = detectJavaClassName(code, prob.className || (prob.judgeType === "java-program" ? "Main" : "Solution"));
-    const codes = [{ file: `${mainCls}.java`, code }];
+    const isProg = prob.judgeType === "java-program";
+    const origCls = detectJavaClassName(code, prob.className || (isProg ? "Main" : "Solution"));
+    const userFile = prepareWandboxUserFile(code, origCls, isProg);
+    const mainCls = userFile.cls;
+    const codes = [{ file: userFile.file, code: userFile.code }];
     if (prob.supportCode && prob.supportCode.trim()) {
       const supCls = detectJavaClassName(prob.supportCode, "__Support8Sys");
-      codes.push({ file: `${supCls}.java`, code: prob.supportCode });
+      codes.push({ file: `${supCls}.java`, code: stripPublicClass(prob.supportCode, supCls) });
     }
 
     // Case 1: Custom Input Run on java-program
-    if (isRun && prob.judgeType === "java-program" && customInput !== null && customInput !== undefined) {
-      const wrapper = `class prog { public static void main(String[] a) throws Exception { ${mainCls}.main(a); } }`;
+    if (isRun && isProg && customInput !== null && customInput !== undefined) {
+      const wrapper = `public class prog { public static void main(String[] a) throws Exception { ${mainCls}.__userMain8Sys(a); } }`;
       const res = await postWandboxJava(wrapper, { codes, stdin: String(customInput) });
       if (res.networkError) {
         return {
@@ -587,9 +608,10 @@ class prog {
   async function runCodeCloud(language, code, stdin = "") {
     const lang = String(language || "").toLowerCase();
     if (lang === "java") {
-      const cls = detectJavaClassName(code, "Main");
-      const wrapper = `class prog { public static void main(String[] a) throws Exception { ${cls}.main(a); } }`;
-      const res = await postWandboxJava(wrapper, { codes: [{ file: `${cls}.java`, code }], stdin });
+      const origCls = detectJavaClassName(code, "Main");
+      const uf = prepareWandboxUserFile(code, origCls, true);
+      const wrapper = `public class prog { public static void main(String[] a) throws Exception { ${uf.cls}.__userMain8Sys(a); } }`;
+      const res = await postWandboxJava(wrapper, { codes: [{ file: uf.file, code: uf.code }], stdin });
       if (res.networkError) return { ok: false, exitCode: -1, stdout: "", stderr: res.error, durationMs: res.elapsed };
       const d = res.data || {};
       const stderr = [d.compiler_error, d.program_error].filter(Boolean).join("\n");
